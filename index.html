@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyle Wilson UX Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&family=Anton&family=Cinzel:wght@600;700&family=Instrument+Serif&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a student designer's case study book, confident and specific, written in Kyle's own voice
+   IDEA   a process binder: each project is a chapter printed in that project's own palette and type
+   PICTURE the real work, fanned out like proofs on a cobalt halftone sheet (Kyonic Signal colourway)
+   COLOUR Kyonic cobalt #1D3BFF and white lead; each chapter takes its project's ground and accent
+   TYPE   Archivo wide/heavy for display, Inter for text; chapters borrow Anton, Cinzel, Instrument Serif
+   LAYOUT laptop: cobalt hero with title top left and proofs spread right and below; chapters as full bleed bands. phone: title, proofs, index */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c11);--ink:light-dark(#0b0c11,#eceef4);--mute:light-dark(#545866,#a3a7b4);--line:light-dark(#e3e4ea,#23252e);--panel:light-dark(#f3f4f8,#14161d);--cobalt:#1d3bff;--cobalt-deep:#0f1f9e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.disp{font-family:Archivo,Inter,sans-serif;font-stretch:118%;font-weight:850}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--cobalt);color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:15px}
+.mark i{width:30px;height:30px;display:grid;place-items:center;background:#fff;color:var(--cobalt);font-style:normal;font-size:16px;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+.nav li{flex:none}
+.nav ul a{display:block;padding:10px 12px;text-decoration:none;font-size:14px;font-weight:600;border-radius:8px}
+.nav ul a:hover{background:rgba(255,255,255,.14)}
+
+/* hero */
+.hero{background:var(--cobalt);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.6px);background-size:9px 9px;-webkit-mask-image:linear-gradient(115deg,transparent 30%,#000 75%);mask-image:linear-gradient(115deg,transparent 30%,#000 75%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(54px,9vw,124px);line-height:.9;letter-spacing:-.035em}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin-top:22px;color:#e3e7ff}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 clamp(40px,6vw,80px)}
+.chip{border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600}
+.proofs{position:relative;height:clamp(360px,44vw,560px)}
+.proofs img{position:absolute;border-radius:10px;box-shadow:0 24px 50px -20px rgba(4,10,60,.7);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.p1{width:86%;right:0;top:4%;transform:rotate(-3deg);animation-delay:.05s}
+.p2{width:26%;left:2%;bottom:-8%;border-radius:22px!important;transform:rotate(-6deg);animation-delay:.2s;border:5px solid #0e0f11}
+.p3{width:24%;left:30%;bottom:-14%;border-radius:22px!important;transform:rotate(4deg);animation-delay:.32s;border:5px solid #17140f}
+.p4{width:38%;right:4%;bottom:-6%;transform:rotate(5deg);animation-delay:.44s;background:#fff;padding:6px}
+@keyframes rise{from{opacity:0;translate:0 60px}to{opacity:1;translate:0 0}}
+
+/* index */
+.index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;text-decoration:none;border-radius:14px;overflow:hidden;background:var(--panel);transition:translate .2s}
+.card:hover{translate:0 -4px}
+.card .th{aspect-ratio:4/3;overflow:hidden}
+.card .th img{width:100%;height:100%;object-fit:cover}
+.card div{padding:16px 16px 20px}
+.card b{display:block;font-size:18px;line-height:1.2}
+.card span{font-size:14px;color:var(--mute)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;margin-bottom:36px;align-items:end}
+.intro h2{font-size:clamp(32px,4vw,48px)}
+.intro p{color:var(--mute);margin:0;max-width:62ch}
+
+/* shared chapter parts */
+.chap-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start;margin-bottom:clamp(32px,5vw,56px)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:5px 11px;border-radius:99px;margin-bottom:18px}
+.chap-head h2{font-size:clamp(40px,6vw,76px)}
+.chap-head .sum{font-size:18px;margin-top:18px;max-width:52ch}
+.facts{display:grid;gap:0;border-top:1px solid var(--fl)}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--fl);font-size:15px}
+.facts dt{font-weight:700}
+.facts dd{margin:0;opacity:.85}
+.sub{font-size:clamp(24px,2.6vw,32px);margin:clamp(48px,6vw,80px) 0 20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.note{border-radius:14px;padding:20px 22px;font-size:15px}
+.note h3{font-size:17px;letter-spacing:0;margin-bottom:8px;line-height:1.3}
+.note p:last-child{margin:0}
+.zoom{cursor:zoom-in}
+figure{margin:0}
+figcaption{font-size:14px;opacity:.78;margin-top:10px}
+
+/* OpenCurb */
+.oc{--fl:#2c3036;background:#0e0f11;color:#f2f4f5}
+.oc .tag{background:#3df58a;color:#04140a}
+.oc .note{background:#17191c;border:1px solid #2c3036}
+.oc .note b{color:#3df58a}
+.oc-logo{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#3df58a;color:#04140a;font-weight:800;font-size:22px;margin-right:12px;vertical-align:-8px}
+.rail{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.rail>article{flex:0 0 clamp(250px,26vw,300px);scroll-snap-align:start}
+.phone{border:6px solid #2c3036;border-radius:34px;overflow:hidden;background:#000;aspect-ratio:780/1688}
+.phone img{width:100%;height:100%;object-fit:cover}
+.rail h3{font-size:17px;letter-spacing:0;margin:16px 0 6px}
+.rail h3 em{font-style:normal;color:#3df58a;margin-right:6px}
+.rail p{font-size:14px;opacity:.82;margin:0}
+.rail-ctl{display:flex;gap:8px;justify-content:flex-end;margin-bottom:14px}
+.rail-ctl button{width:44px;height:44px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;font-size:18px}
+.rail-ctl button:hover{background:rgba(255,255,255,.1)}
+.wide{border-radius:16px;overflow:hidden;border:1px solid var(--fl)}
+.contrast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.sw{border-radius:12px;padding:14px;background:#17191c;border:1px solid #2c3036;font-size:13px}
+.sw i{display:block;height:38px;border-radius:8px;margin-bottom:10px}
+.sw b{display:block;font-size:14px}
+.sw span{opacity:.75;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:start}
+
+/* Grave of the Sun */
+.gots{--fl:#3a2f2b;background:#070606;color:#ece3d1;position:relative}
+.gots::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 80% 0%,rgba(211,18,27,.22),transparent 55%);pointer-events:none}
+.gots .wrap{position:relative}
+.gots .tag{background:#d3121b;color:#fff}
+.gots h2{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.005em;font-size:clamp(48px,7.5vw,96px);line-height:.95}
+.gots h2 small{display:block;font-family:Cinzel,serif;font-size:.3em;letter-spacing:.08em;color:#bfb39d;margin-top:10px}
+.gots .sub{font-family:Anton,Impact,sans-serif;font-weight:400;letter-spacing:.01em}
+.gots .note{background:#151110;border:1px solid #3a2f2b}
+.gots .note h3{font-family:Cinzel,serif;color:#ece3d1}
+.hero-shot{border-radius:12px;overflow:hidden;border:1px solid #3a2f2b}
+.cmp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cmp-tabs button{min-height:44px;padding:8px 16px;border-radius:4px;border:1px solid #5b4d47;background:transparent;color:#ece3d1;font-weight:600;font-size:14px}
+.cmp-tabs button[aria-pressed=true]{background:#d3121b;border-color:#d3121b;color:#fff;transform:skewX(-8deg)}
+.cmp{position:relative;aspect-ratio:1394/784;border-radius:12px;overflow:hidden;border:1px solid #3a2f2b;--p:50%;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff;translate:-1.5px 0;pointer-events:none}
+.cmp .bar::after{content:"\2194";position:absolute;top:50%;left:50%;translate:-50% -50%;width:46px;height:46px;border-radius:50%;background:#d3121b;color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 0 0 3px #fff}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lbl{position:absolute;bottom:12px;font:600 13px Inter,sans-serif;padding:5px 10px;border-radius:4px;pointer-events:none}
+.cmp .l{left:12px;background:#ece3d1;color:#1b1715}
+.cmp .r{right:12px;background:#d3121b;color:#fff}
+.cmp-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;opacity:.85}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.shots figure{border-radius:8px;overflow:hidden;background:#151110;border:1px solid #3a2f2b}
+.shots img{aspect-ratio:1394/784;object-fit:cover;width:100%;transition:transform .35s}
+.shots figure:hover img{transform:scale(1.03)}
+.shots figcaption{margin:0;padding:10px 12px;font-size:13px;opacity:.85}
+.pal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.pal div{font-size:12px}
+.pal i{display:block;aspect-ratio:1;border-radius:6px;border:1px solid #3a2f2b;margin-bottom:6px}
+.pal b{display:block;font-size:13px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px}
+.keys kbd{font:600 12px Inter,sans-serif;border:1px solid #bfb39d;border-radius:4px;padding:3px 7px;margin-right:6px}
+
+/* Aperture */
+.ap{--fl:#e8e0d4;background:#fbf7f1;color:#17140f}
+.ap .tag{background:#17140f;color:#fbf7f1}
+.ap h2,.ap .sub{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em}
+.ap h2{font-size:clamp(48px,7vw,92px)}
+.phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.6vw,22px)}
+.phones figure img{border-radius:26px;border:5px solid #17140f;aspect-ratio:362/784;object-fit:cover;width:100%;background:#17140f}
+.phones figcaption{text-align:center;font-size:13px}
+.dec{width:100%;border-collapse:collapse;font-size:15px}
+.dec th{text-align:left;font-size:13px;color:#7c7266;font-weight:600;padding:10px 12px;border-bottom:1px solid #17140f}
+.dec td{padding:16px 12px;border-bottom:1px solid #e8e0d4;vertical-align:top}
+.dec td:first-child{font-family:"Instrument Serif",Georgia,serif;font-size:22px;white-space:nowrap}
+.dec .was{color:#7c7266;text-decoration:line-through;text-decoration-color:#c9502b}
+.dec .new{font-weight:600}
+.ap .note{background:#fff;border:1px solid #e8e0d4}
+
+/* Wilson Coffee */
+.wcb{--fl:#e6dccd;background:#f7f1e8;color:#21170e}
+.wcb .tag{background:#a8875a;color:#fff}
+.wcb h2{font-family:Archivo,sans-serif;font-stretch:100%;font-weight:800;font-size:clamp(40px,6vw,72px);text-transform:uppercase}
+.wcb .wide{background:#fff}
+.wcb .note{background:#fff;border:1px solid #e6dccd}
+
+/* start */
+.start{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.start blockquote{margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.45;font-weight:500}
+.start .pen{background:var(--panel);border-radius:16px;padding:20px}
+.start .pen img{border-radius:10px;margin:0 auto}
+
+/* methods */
+.methods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.methods div{background:var(--bg);padding:22px}
+.methods b{display:block;font-size:17px;margin-bottom:4px}
+.methods span{font-size:14px;color:var(--mute)}
+
+/* about */
+.about{background:var(--cobalt);color:#fff;position:relative;overflow:hidden}
+.about .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);position:relative}
+.about h2{font-size:clamp(40px,6vw,80px)}
+.about p{font-size:18px;max-width:56ch;color:#e3e7ff}
+.contact{display:grid;gap:12px;align-content:start}
+.contact a{display:flex;justify-content:space-between;gap:12px;align-items:center;text-decoration:none;background:#fff;color:var(--cobalt-deep);border-radius:12px;padding:16px 18px;font-weight:700;min-height:44px;overflow-wrap:anywhere}
+.contact a:hover{background:#e7ebff}
+.contact small{display:block;font-weight:500;color:#4a55a8;font-size:13px}
+footer{background:#0a1260;color:#c9cff8;font-size:13px;padding:22px max(5vw,16px);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* lightbox */
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1500px);width:100%;color:#fff}
+dialog::backdrop{background:rgba(4,5,10,.92)}
+.lb{display:grid;gap:12px}
+.lb img{max-height:82vh;width:auto;margin:0 auto;border-radius:8px}
+.lb-bar{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap}
+.lb-bar button{min-width:44px;height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;padding:0 16px}
+.lb-bar p{margin:0;font-size:14px;flex:1 1 200px;text-align:center}
+
+@media (max-width:900px){
+ .hero .wrap,.chap-head,.two,.start,.about .wrap,.intro{grid-template-columns:minmax(0,1fr)}
+ .index{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .shots{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .phones{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .methods{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero .meta{margin-bottom:8px}
+}
+@media (max-width:600px){
+ .nav ul{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}
+ .nav ul a{white-space:nowrap}
+ .proofs{height:300px}
+ .p4{display:none}
+ .p2{width:34%}.p3{width:31%;left:38%}
+ .index{grid-template-columns:minmax(0,1fr)}
+ .shots{grid-template-columns:minmax(0,1fr)}
+ .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .methods{grid-template-columns:minmax(0,1fr)}
+ .pal{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .facts div{grid-template-columns:minmax(0,1fr);gap:2px}
+ .dec thead{display:none}
+ .dec tr{display:grid;padding:12px 0;border-bottom:1px solid #e8e0d4}
+ .dec td{border:0;padding:3px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+ <a class="mark" href="#top"><i>K</i>Kyle Wilson</a>
+ <ul>
+  <li><a href="#opencurb">OpenCurb</a></li>
+  <li><a href="#grave">Grave of the Sun</a></li>
+  <li><a href="#aperture">Aperture</a></li>
+  <li><a href="#coffee">Wilson Coffee</a></li>
+  <li><a href="#about">About</a></li>
+ </ul>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <h1 class="disp">Kyle<br>Wilson</h1>
+   <p class="lede">UX and interface design. A semester of work from MMP 202, Intro to User Experience Design at BMCC, from a single pen on day one to a full game interface.</p>
+   <div class="meta"><span class="chip">Fall 2026</span><span class="chip">Figma</span><span class="chip">Mobile, web and PC game UI</span><span class="chip">Kyonic Designs</span></div>
+  </div>
+  <div class="proofs" aria-hidden="true">
+   <img class="p1" src="img/gots-01-title.jpg" alt="">
+   <img class="p2" src="img/oc-detail.jpg" alt="">
+   <img class="p3" src="img/ap-home.jpg" alt="">
+  </div>
+ </div>
+</header>
+
+<section class="band" aria-labelledby="work-h">
+ <div class="wrap">
+  <div class="intro">
+   <h2 id="work-h" class="disp">Selected work</h2>
+   <p>Four projects, each designed in Figma and each starting from the same question the class opened with: what does the person using this actually need in the moment? Every chapter below shows the problem, the process and the finished screens.</p>
+  </div>
+  <div class="index">
+   <a class="card" href="#opencurb"><div class="th" style="background:#0e0f11"><img src="img/oc-map.jpg" alt="OpenCurb live map screen" style="object-fit:cover;object-position:top"></div><div><b>OpenCurb</b><span>AI assisted street parking app for NYC</span></div></a>
+   <a class="card" href="#grave"><div class="th"><img src="img/gots-03-pause.jpg" alt="Grave of the Sun pause hub"></div><div><b>Grave of the Sun</b><span>PC game UI, wireframes to playable prototype</span></div></a>
+   <a class="card" href="#aperture"><div class="th" style="background:#fbf7f1"><img src="img/ap-profile.jpg" alt="Aperture profile screen" style="object-position:top"></div><div><b>Aperture</b><span>A calmer Instagram redesign</span></div></a>
+   <a class="card" href="#coffee"><div class="th" style="background:#fff"><img src="img/wcb-flow.jpg" alt="Wilson Coffee Beans wireframes" style="object-fit:contain"></div><div><b>Wilson Coffee Beans</b><span>Mobile shop and checkout wireframes</span></div></a>
+  </div>
+ </div>
+</section>
+
+<!-- OPENCURB -->
+<section class="band oc" id="opencurb" aria-labelledby="oc-h">
+ <div class="wrap">
+  <div class="chap-head">
+   <div>
+    <span class="tag">AI Interface Design + Implementation</span>
+    <h2 id="oc-h" class="disp"><span class="oc-logo" aria-hidden="true">P</span>OpenCurb</h2>
+    <p class="sum">A Waze for NYC street parking. When a driver is about to leave a spot, they flag it. Nearby drivers get notified, one claims it, and only then is the exact location revealed. An AI layer predicts where spots will open soon and explains every suggestion in plain language.</p>
+   </div>
+   <dl class="facts">
+    <div><dt>Persona</dt><dd>Marcus, 27. Lives in Brooklyn, drives into Manhattan three days a week, circles 15+ minutes for a spot and worries about tickets and alternate side rules.</dd></div>
+    <div><dt>Needs</dt><dd>Fast and glanceable. Usable with one hand while parked. Clear rules so he never guesses.</dd></div>
+    <div><dt>AI inputs</dt><dd>Time of day, street cleaning rules, meter limits and live driver activity.</dd></div>
+    <div><dt>Deliverable</dt><dd>Three core screens plus key states, user flow and style guide, prototyped in Figma.</dd></div>
+   </dl>
+  </div>
+
+  <div class="cols">
+   <div class="note"><h3><b>1.</b> Parked, not driving</h3><p>Every flow assumes the car is stopped. Directions switch to voice.</p></div>
+   <div class="note"><h3><b>2.</b> Show the why</h3><p>Every AI suggestion carries a reason and a confidence level the driver can check.</p></div>
+   <div class="note"><h3><b>3.</b> Never color alone</h3><p>Icon, label and color on every pin and status, so state survives color blindness and grayscale.</p></div>
+   <div class="note"><h3><b>4.</b> Thumb first</h3><p>Primary actions live in the bottom third. Every target is 44px or larger.</p></div>
+  </div>
+
+  <h3 class="sub disp">The screens</h3>
+  <div class="rail-ctl"><button type="button" data-rail="-1" aria-label="Previous screens">&larr;</button><button type="button" data-rail="1" aria-label="Next screens">&rarr;</button></div>
+  <div class="rail" id="ocRail" tabindex="0" aria-label="OpenCurb screens, scroll sideways">
+   <article><div class="phone zoom" data-g="oc" data-cap="1 · Live Map"><img src="img/oc-map.jpg" alt="Live map with open, opening soon and taken pins and an AI forecast card"></div><h3><em>1</em>Live Map</h3><p>The Live pill shows when data last refreshed and how many drivers are active. Pins pair color with a glyph and a word: open is green with a P, opening soon is dashed amber with a countdown, taken is gray with a lock. The forecast card explains itself on "Why this?" and can be rated or dismissed.</p></article>
+   <article><div class="phone zoom" data-g="oc" data-cap="2 · Spot Detail"><img src="img/oc-detail.jpg" alt="Spot detail bottom sheet for 5th Ave at 1st St"></div><h3><em>2</em>Spot Detail</h3><p>A bottom sheet keeps the map in view so Marcus knows where he is. The biggest type is what he scans first: drive time, distance and when the driver leaves. Meter price, cleaning and spot size sit right where he decides, and the 3:00 hold is stated before he taps Claim.</p></article>
+   <article><div class="phone zoom" data-g="oc" data-cap="2b · Claimed"><img src="img/oc-claimed.jpg" alt="Claimed state with countdown timer and exact spot unlocked"></div><h3><em>2b</em>Claimed</h3><p>A live countdown and a three step tracker show status after he commits. The exact spot is revealed only now, to protect the departing driver. One tap adds two minutes, cancel stays a quiet text link, and directions default to voice.</p></article>
+   <article><div class="phone zoom" data-g="oc" data-cap="2c · Error: spot already taken"><img src="img/oc-error.jpg" alt="Error state saying someone just claimed this spot, with the next best spot"></div><h3><em>2c</em>Spot already taken</h3><p>The edge case: two drivers claim the same spot within seconds. Plain language says what happened and that nothing was charged. The dead end becomes a next step, with the next best spot one tap away and an alert for a predicted opening.</p></article>
+   <article><div class="phone zoom" data-g="oc" data-cap="3 · I'm Leaving"><img src="img/oc-leaving.jpg" alt="I'm leaving my spot form with timing choices"></div><h3><em>3</em>I'm Leaving</h3><p>Minimal input for a driver who wants to go. Location is detected with an Adjust escape hatch, timing is three large choices, and size is optional. Block rules fill in from city data. The suggested time comes with its reason and is never a default he has to undo.</p></article>
+   <article><div class="phone zoom" data-g="oc" data-cap="3b · Posted"><img src="img/oc-posted.jpg" alt="Spot posted success screen with karma and spots shared"></div><h3><em>3b</em>Posted</h3><p>The Post button presses in, turns into a spinner, then morphs into a green check that draws on over 400ms with one light haptic tap. Karma counts up and Spots Shared rolls from 23 to 24. "I'm not leaving anymore" undoes it within two minutes at no cost.</p></article>
+  </div>
+
+  <h3 class="sub disp">Every path ends with a next step</h3>
+  <figure class="wide zoom" data-g="oc" data-cap="User flow: find and claim a spot, or hand yours off"><img src="img/oc-flow.jpg" alt="OpenCurb user flow diagram from Live Map through claim, error and posting paths"></figure>
+  <figcaption>Two jobs: find and claim a spot, or hand yours off. The "Still available?" check routes a failed claim straight back into the next best spot, and arriving ends with a quick "Was this spot there?" that tunes the AI.</figcaption>
+
+  <h3 class="sub disp">Night first, one accent</h3>
+  <div class="two">
+   <figure class="wide zoom" data-g="oc" data-cap="OpenCurb style guide"><img src="img/oc-style.jpg" alt="OpenCurb style guide with colors, type, buttons, map pins and AI confidence"></figure>
+   <div>
+    <p>The app is used in a car, often at night, so the palette is dark with one bold green accent. I measured every color against the panel surface #17191C so status text passes WCAG.</p>
+    <div class="contrast">
+     <div class="sw"><i style="background:#f2f4f5"></i><b>Text</b><span>16.0:1 · AAA</span></div>
+     <div class="sw"><i style="background:#3df58a"></i><b>Open</b><span>12.3:1 · AAA</span></div>
+     <div class="sw"><i style="background:#ffb020"></i><b>Opening soon</b><span>9.6:1 · AAA</span></div>
+     <div class="sw"><i style="background:#a3a9b1"></i><b>Secondary</b><span>7.4:1 · AAA</span></div>
+     <div class="sw"><i style="background:#ff6b5b"></i><b>Error</b><span>6.3:1 · AA</span></div>
+     <div class="sw"><i style="background:#8b929b"></i><b>Claimed</b><span>5.6:1 · AA</span></div>
+    </div>
+    <p style="margin-top:16px;font-size:15px;opacity:.85">AI confidence always shows as bars plus a word plus a reason: High means a live signal from the driver, Medium means meter data with mixed history, Low means a pattern only.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- GRAVE OF THE SUN -->
+<section class="band gots" id="grave" aria-labelledby="g-h">
+ <div class="wrap">
+  <div class="chap-head">
+   <div>
+    <span class="tag">PC game UI · 1920×1080</span>
+    <h2 id="g-h">Grave of the Sun<small>A Requiem in Iron</small></h2>
+    <p class="sum">A complete interface for a dark fantasy action RPG, designed under Kyonic Designs. My brief to myself: Skyrim's restraint, Persona's violence. I started with eight annotated wireframes, built a clickable high fidelity prototype, then extended it with a second chapter of boss and world screens.</p>
+   </div>
+   <dl class="facts">
+    <div><dt>Scope</dt><dd>9 core screens, 9 boss and world screens, a UI kit, and matching wireframes for each set.</dd></div>
+    <div><dt>Prototype</dt><dd>Playable in Figma with real keyboard controls, the way a player would use it.</dd></div>
+    <div><dt>Controls</dt><dd><div class="keys"><span><kbd>Enter</kbd>select</span><span><kbd>Tab</kbd>menu</span><span><kbd>E</kbd>talk</span><span><kbd>M</kbd>map</span><span><kbd>WASD</kbd>hub</span><span><kbd>Q</kbd><kbd>E</kbd>tabs</span><span><kbd>1</kbd>to<kbd>4</kbd>dialogue</span></div></dd></div>
+   </dl>
+  </div>
+
+  <figure class="hero-shot zoom" data-g="gsx" data-cap="01 · Title / Main Menu"><img src="img/gots-01-title.jpg" alt="Grave of the Sun title screen with Continue highlighted"></figure>
+
+  <h3 class="sub">From wireframe to final</h3>
+  <div class="cmp-tabs" role="group" aria-label="Choose a screen to compare">
+   <button type="button" aria-pressed="true" data-cmp="0">Gameplay HUD</button>
+   <button type="button" aria-pressed="false" data-cmp="1">Pause hub</button>
+   <button type="button" aria-pressed="false" data-cmp="2">Boss fight HUD</button>
+  </div>
+  <div class="cmp" id="cmp">
+   <img src="img/gots-02-hud.jpg" alt="" id="cmpAfter">
+   <img class="top" src="img/wf-02-hud.jpg" alt="" id="cmpBefore">
+   <div class="bar"></div>
+   <span class="lbl l">Wireframe</span><span class="lbl r">Final</span>
+   <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="Drag to compare wireframe and final design">
+  </div>
+  <div class="cmp-cap"><span id="cmpNote">Vitals bottom left, weapon bottom right, objectives right. The layout held from wireframe to final; the art direction did the rest.</span><span>Drag to compare</span></div>
+
+  <div class="cols" style="margin-top:28px">
+   <div class="note"><h3>Wireframes first</h3><p>Every wireframe is annotated with numbered hotspots that map out the prototype's flow, such as "Click SPEAK, go to Dialogue" and "Click TAB Menu, go to Pause hub".</p></div>
+   <div class="note"><h3>One menu language</h3><p>The pause hub is a Skyrim style four way layout with a Persona starburst. Arsenal, Status, Scars and Chronicle then share one tab bar you move through with Q and E.</p></div>
+   <div class="note"><h3>Prompts always visible</h3><p>Every screen carries its key prompts in the bottom corners, so the player never has to remember a control.</p></div>
+  </div>
+
+  <h3 class="sub">Core screens</h3>
+  <div class="shots" id="gsShots"></div>
+
+  <h3 class="sub">Chapter two: boss and world</h3>
+  <p style="max-width:62ch;opacity:.85">Version two adds the moments around a boss fight: arriving in a new region, studying the enemy, the fight itself, the rage state, victory and death. The boss bar sits bottom centre and weak points sit on the body, so the player's eyes stay on the fight.</p>
+  <div class="shots" id="v2Shots"></div>
+
+  <h3 class="sub">UI kit</h3>
+  <div class="two">
+   <figure class="wide zoom" data-g="gsx" data-cap="00 · Style Guide"><img src="img/gots-00-style.jpg" alt="Grave of the Sun UI kit with palette, type, components and icons"></figure>
+   <div>
+    <div class="pal">
+     <div><i style="background:#070606"></i><b>Ink</b>#070606</div>
+     <div><i style="background:#1b1715"></i><b>Soot</b>#1B1715</div>
+     <div><i style="background:#ece3d1"></i><b>Bone</b>#ECE3D1</div>
+     <div><i style="background:#bfb39d"></i><b>Ash</b>#BFB39D</div>
+     <div><i style="background:#d3121b"></i><b>Blood</b>#D3121B</div>
+     <div><i style="background:#ff2a2a"></i><b>Wound</b>#FF2A2A</div>
+     <div><i style="background:#a8834a"></i><b>Rust Gold</b>#A8834A</div>
+    </div>
+    <p style="margin-top:18px">Five typefaces, each with one job: Anton for slabs, headings and numbers, Cinzel for places and names, Barlow Condensed for body, lists and prompts, IM Fell English for lore, and Unifraktur for accents. The icon set is original. Photos are from Unsplash, graded, cut out and composited for this concept.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- APERTURE -->
+<section class="band ap" id="aperture" aria-labelledby="a-h">
+ <div class="wrap">
+  <div class="chap-head">
+   <div>
+    <span class="tag">Instagram redesign · Mobile</span>
+    <h2 id="a-h">Aperture</h2>
+    <p class="sum">What would Instagram feel like if it was built for looking at photos instead of keeping you scrolling? I kept the structure people already know and took out the noise around every image.</p>
+   </div>
+   <dl class="facts">
+    <div><dt>Screens</dt><dd>Home feed, Explore, Profile, Post detail and Reels.</dd></div>
+    <div><dt>Type</dt><dd>Instrument Serif for the wordmark and headings, Plus Jakarta Sans for all UI.</dd></div>
+    <div><dt>Icons</dt><dd>Drawn on a 24 grid, 1.7 stroke, round caps and joins.</dd></div>
+   </dl>
+  </div>
+
+  <div class="phones">
+   <figure class="zoom" data-g="ap" data-cap="01 Home Feed"><img src="img/ap-home.jpg" alt="Aperture home feed"><figcaption>Home feed</figcaption></figure>
+   <figure class="zoom" data-g="ap" data-cap="02 Explore"><img src="img/ap-explore.jpg" alt="Aperture explore grid"><figcaption>Explore</figcaption></figure>
+   <figure class="zoom" data-g="ap" data-cap="03 Profile"><img src="img/ap-profile.jpg" alt="Aperture profile for kyonic"><figcaption>Profile</figcaption></figure>
+   <figure class="zoom" data-g="ap" data-cap="04 Post Detail"><img src="img/ap-post.jpg" alt="Aperture post detail with comments"><figcaption>Post detail</figcaption></figure>
+   <figure class="zoom" data-g="ap" data-cap="05 Reels"><img src="img/ap-reels.jpg" alt="Aperture reels screen"><figcaption>Reels</figcaption></figure>
+  </div>
+
+  <h3 class="sub">What changed, and why</h3>
+  <div style="overflow-x:auto">
+  <table class="dec">
+   <thead><tr><th>Area</th><th>Instagram now</th><th>Aperture</th><th>Why</th></tr></thead>
+   <tbody>
+    <tr><td>Typography</td><td class="was">One geometric sans doing both brand and interface work.</td><td class="new">Instrument Serif for the wordmark and headings, Plus Jakarta Sans for all UI.</td><td>Splitting brand type from interface type gives the app an editorial voice without making the controls harder to read.</td></tr>
+    <tr><td>Color</td><td class="was">High contrast white and black with a saturated multicolor brand mark.</td><td class="new">Warm paper ground, near black ink, and one ember accent used sparingly.</td><td>A neutral ground lets the photography supply the color. Holding the accent back means it actually signals something when it appears.</td></tr>
+    <tr><td>Photography</td><td class="was">Edge to edge images that run the full width of the screen.</td><td class="new">Images inset 16px with an 18px radius and real space above and below.</td><td>Framing each image like a print slows the scroll down and treats the post as a finished piece instead of filler between ads.</td></tr>
+    <tr><td>Density</td><td class="was">Counts, badges and prompts stacked around every image.</td><td class="new">Fewer numbers, more whitespace, metadata reduced to one quiet line.</td><td>Most of the chrome exists to create urgency, not to help you look at a photo.</td></tr>
+    <tr><td>Navigation</td><td class="was">Five tab bar, filled icons, notification badges on several tabs.</td><td class="new">Same five tabs in the same order, with a small ember dot marking the active one.</td><td>Muscle memory is worth keeping. Only the alarm signals come off, which keeps the redesign honest rather than novel for its own sake.</td></tr>
+   </tbody>
+  </table>
+  </div>
+
+  <h3 class="sub">Design system</h3>
+  <div class="two">
+   <figure class="wide zoom" data-g="ap" data-cap="00 Design System"><img src="img/ap-design-system.jpg" alt="Aperture design system with fonts, hierarchy, colors and components"></figure>
+   <div class="cols" style="grid-template-columns:minmax(0,1fr)">
+    <div class="note"><h3>Seven colors, each with a job</h3><p>Paper for the app background, Surface for cards and fields, Ink for primary text, Muted for secondary text, Line for dividers, Ember for accents and links, Sage for success and tags.</p></div>
+    <div class="note"><h3>Clear hierarchy</h3><p>H1 and H2 in Instrument Serif at 38 and 28. H3, body, captions and labels in Plus Jakarta Sans from 18 down to 11. The serif never appears in body copy.</p></div>
+    <div class="note"><h3>Components</h3><p>Primary and secondary buttons, filter chips, a search field and a full icon set, all sharing one radius and stroke.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- WILSON COFFEE -->
+<section class="band wcb" id="coffee" aria-labelledby="c-h">
+ <div class="wrap">
+  <div class="chap-head">
+   <div>
+    <span class="tag">Mobile wireframes</span>
+    <h2 id="c-h">Wilson Coffee Beans</h2>
+    <p class="sum">A mobile storefront for a coffee bean shop, wireframed as one complete path from landing to purchase. The goal was to get someone from "what is this" to a confirmed order in as few screens as possible.</p>
+   </div>
+   <dl class="facts">
+    <div><dt>Flow</dt><dd>Homepage, features, checkout, then a two step confirmation.</dd></div>
+    <div><dt>Fidelity</dt><dd>Low fidelity, with the brand's coffee tan as the only color so the structure stays the focus.</dd></div>
+   </dl>
+  </div>
+  <figure class="wide zoom" data-g="wc" data-cap="Wilson Coffee Beans: homepage to confirmation"><img src="img/wcb-flow.jpg" alt="Five mobile wireframes: homepage, features, checkout, confirmation 1 and 2"></figure>
+  <div class="cols" style="margin-top:24px">
+   <div class="note"><h3>Two clear choices</h3><p>The homepage leads with the product and a marketing message, then gives exactly two actions: Buy Now or Learn More.</p></div>
+   <div class="note"><h3>Benefits before price</h3><p>The features page pairs the product and price with three feature and benefit blocks, each with its own image.</p></div>
+   <div class="note"><h3>Checkout you can scan</h3><p>Order summary on top with product, shipping and a ruled total ($199.99 + $10.00 = $209.99), then only the fields a purchase needs.</p></div>
+   <div class="note"><h3>Confirmation that moves</h3><p>The second confirmation frame adds an arrow, so the prototype animates the order heading out the door.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- WHERE IT STARTED -->
+<section class="band" aria-labelledby="s-h">
+ <div class="wrap start">
+  <div class="pen"><img src="img/bic.jpg" alt="Kyle's Class 01 post about the clear BIC pen"></div>
+  <div>
+   <h2 id="s-h" class="disp" style="font-size:clamp(32px,4vw,48px);margin-bottom:20px">Where it started</h2>
+   <p style="color:var(--mute)">Class 01 asked for something that has not changed in a long time because it is already perfect. I picked the clear BIC pen:</p>
+   <blockquote>"You can see the ink level right through the barrel, the shape keeps it from rolling off a desk, and it is cheap enough that losing one is not a big deal. Everything about it is doing something useful."</blockquote>
+   <p style="color:var(--mute);margin-top:20px">That became the test for everything after it. OpenCurb's status you can always read, Aperture's stripped back chrome and the always visible prompts in Grave of the Sun all come from asking whether each part is doing something useful.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0" aria-labelledby="m-h">
+ <div class="wrap">
+  <h2 id="m-h" class="disp" style="font-size:clamp(32px,4vw,48px);margin-bottom:24px">What I practiced</h2>
+  <div class="methods">
+   <div><b>Personas and needs</b><span>Marcus for OpenCurb, built from a real NYC parking problem.</span></div>
+   <div><b>User flows</b><span>OpenCurb's find, claim and share paths, including the error route.</span></div>
+   <div><b>Wireframing</b><span>Annotated low fidelity frames for Grave of the Sun and Wilson Coffee Beans.</span></div>
+   <div><b>High fidelity prototyping</b><span>Clickable Figma prototypes, including keyboard driven game navigation.</span></div>
+   <div><b>Design systems</b><span>Style guides for OpenCurb, Aperture and Grave of the Sun.</span></div>
+   <div><b>Usability heuristics</b><span>Visibility of status, recognition over recall, error prevention and recovery.</span></div>
+   <div><b>Accessibility</b><span>Measured contrast ratios, 44px targets and state that never relies on color alone.</span></div>
+   <div><b>Designing for AI</b><span>Confidence levels, plain language reasons and user control over every suggestion.</span></div>
+   <div><b>Microinteractions</b><span>Timed, eased feedback for OpenCurb's post and undo moments.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="band about" id="about" aria-labelledby="ab-h">
+ <div class="wrap">
+  <div>
+   <h2 id="ab-h" class="disp">About me</h2>
+   <p style="margin-top:20px">I'm Kyle Wilson, originally from Jamaica and now based in Long Island, New York. I'm studying Multimedia Programming and Design at BMCC and plan to transfer into the Communication Design BFA at City Tech.</p>
+   <p>I run Kyonic Designs, my freelance studio for web, brand and interface work. I design in Figma, Photoshop, Illustrator and InDesign, and build what I design in HTML, CSS and JavaScript.</p>
+  </div>
+  <div class="contact">
+   <a href="mailto:kylewilson2402@gmail.com"><span><small>Email</small>kylewilson2402@gmail.com</span><span aria-hidden="true">&rarr;</span></a>
+   <a href="https://kylewilson2402.github.io/Portfolio/"><span><small>Website</small>kylewilson2402.github.io/Portfolio</span><span aria-hidden="true">&rarr;</span></a>
+  </div>
+ </div>
+</section>
+<footer><span>Kyle Wilson · Kyonic Designs</span><span>MMP 202 Intro to User Experience Design · BMCC · Fall 2026</span></footer>
+
+<dialog id="lb" aria-label="Image viewer">
+ <div class="lb">
+  <img id="lbImg" alt="">
+  <div class="lb-bar">
+   <button type="button" id="lbPrev" aria-label="Previous image">&larr;</button>
+   <p id="lbCap"></p>
+   <button type="button" id="lbNext" aria-label="Next image">&rarr;</button>
+   <button type="button" id="lbClose">Close</button>
+  </div>
+ </div>
+</dialog>
+
+<script>
+{
+const core=[['gots-01-title','01 · Title / Main Menu'],['gots-02-hud','02 · Gameplay HUD'],['gots-03-pause','03 · Pause Hub'],['gots-04-arsenal','04 · Arsenal (Inventory)'],['gots-05-status','05 · Status / Equipment'],['gots-06-scars','06 · Scars (Skill Tree)'],['gots-07-chronicle','07 · Chronicle (Map)'],['gots-08-dialogue','08 · Dialogue'],['gots-00-style','00 · Style Guide']];
+const v2=[['v2-01-loading','V2 01 · Chapter Loading'],['v2-02-atlas','V2 02 · Realms Atlas'],['v2-03-survey','V2 03 · Region Survey'],['v2-04-bestiary','V2 04 · Bestiary Entry'],['v2-05-bossintro','V2 05 · Boss Intro'],['v2-06-bosshud','V2 06 · Boss Fight HUD'],['v2-07-wretch','V2 07 · Wretch State'],['v2-08-felled','V2 08 · Saint Felled'],['v2-09-death','V2 09 · Death']];
+const fill=(id,list,g)=>{document.getElementById(id).innerHTML=list.map(([f,c])=>`<figure class="zoom" data-g="${g}" data-cap="${c}"><img src="img/${f}.jpg" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('')};
+fill('gsShots',core,'gs');
+fill('v2Shots',v2,'v2');
+
+/* compare slider */
+const sets=[['wf-02-hud','gots-02-hud','Vitals bottom left, weapon bottom right, objectives right. The layout held from wireframe to final; the art direction did the rest.'],['wf-03-pause','gots-03-pause','A directional hub with four destinations. The wireframe circle became a Persona style starburst around the hero portrait.'],['wf-v2-06-bosshud','v2-06-bosshud','Boss bar bottom centre, weak points on the body. The Wretch State prompt sits dead centre when it is ready.']];
+const cmp=document.getElementById('cmp'),rng=document.getElementById('cmpRange');
+rng.addEventListener('input',()=>cmp.style.setProperty('--p',rng.value+'%'));
+document.querySelectorAll('[data-cmp]').forEach(b=>b.addEventListener('click',()=>{const s=sets[+b.dataset.cmp];document.getElementById('cmpBefore').src='img/'+s[0]+'.jpg';document.getElementById('cmpAfter').src='img/'+s[1]+'.jpg';document.getElementById('cmpNote').textContent=s[2];document.querySelectorAll('[data-cmp]').forEach(x=>x.setAttribute('aria-pressed',x===b));rng.value=50;cmp.style.setProperty('--p','50%')}));
+
+/* rail */
+const rail=document.getElementById('ocRail');
+const step=d=>{const card=rail.querySelector('article');const w=card?card.getBoundingClientRect().width+22:300;rail.scrollBy({left:d*w,behavior:'smooth'})};
+document.querySelectorAll('[data-rail]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.rail)));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* lightbox */
+const lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap');
+let group=[],idx=0;
+const show=()=>{const el=group[idx];const im=el.querySelector('img');li.src=im.src;li.alt=im.alt;lc.textContent=el.dataset.cap+'  ('+(idx+1)+' of '+group.length+')'};
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(!z)return;group=[...document.querySelectorAll('.zoom[data-g="'+z.dataset.g+'"]')];idx=group.indexOf(z);show();try{lb.showModal()}catch(err){lb.setAttribute('open','')}});
+document.getElementById('lbPrev').onclick=()=>{idx=(idx-1+group.length)%group.length;show()};
+document.getElementById('lbNext').onclick=()=>{idx=(idx+1)%group.length;show()};
+document.getElementById('lbClose').onclick=()=>lb.close();
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){idx=(idx+1)%group.length;show()}if(e.key==='ArrowLeft'){idx=(idx-1+group.length)%group.length;show()}});
+}
+</script>
+</body>
+</html>
